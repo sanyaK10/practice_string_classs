@@ -1,53 +1,77 @@
-#include "Mystring.h"
+#include "MyString.h"
 #include <iostream>
 #include <cstring>
 using namespace std;
 
-// Конструктор за замовчуванням
 MyString::MyString() {
     str = new char[1];
     str[0] = '\0';
 }
 
-// Конструктор з параметром
 MyString::MyString(const char* s) {
-    str = new char[strlen(s) + 1];
-    strcpy(str, s);
+    size_t len = strlen(s) + 1;
+    str = new char[len];
+    strcpy_s(str,len, s);
 }
 
-// Конструктор копіювання
 MyString::MyString(const MyString& other) {
-    str = new char[strlen(other.str) + 1];
-    strcpy(str, other.str);
+    size_t len = strlen(other.str) + 1;
+    str = new char[len];
+    strcpy_s(str, len, other.str);
 }
 
-// Деструктор
 MyString::~MyString() {
     delete[] str;
 }
 
-// Перевірка на порожній рядок
 bool MyString::isEmpty() const {
     return strlen(str) == 0;
 }
 
-// Повертає const char*
 const char* MyString::c_str() const {
     return str;
 }
 
-// Повертає кількість символів
 int MyString::len() const {
     return strlen(str);
 }
 
-// Перевертає рядок
 void MyString::reverse() {
     int size = strlen(str);
-
     for (int i = 0; i < size / 2; i++) {
         char temp = str[i];
         str[i] = str[size - 1 - i];
         str[size - 1 - i] = temp;
     }
+}
+
+void MyString::erase() {
+    str[0] = '\0';
+}
+
+void MyString::replace(int pos, int len, const char* new_str) {
+    int size = strlen(str);
+    if (pos < 0 || pos > size || len < 0)
+        return;
+    if (len > size - pos)
+        len = size - pos;
+    int new_len = strlen(new_str);
+    int result_len = size - len + new_len;
+    char* temp = new char[result_len + 1];
+    int j = 0;
+    for (int i = 0; i < pos; i++)
+        temp[j++] = str[i];
+    for (int i = 0; i < new_len; i++)
+        temp[j++] = new_str[i];
+    for (int i = pos + len; i < size; i++)
+        temp[j++] = str[i];
+    temp[j] = '\0';
+    delete[] str;
+    str = temp;
+}
+
+char MyString::at(int index) const {
+    if (index < 0 || index >= strlen(str))
+        return '\0';
+    return str[index];
 }
