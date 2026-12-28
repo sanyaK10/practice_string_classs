@@ -75,3 +75,22 @@ char MyString::at(int index) const {
         return '\0';
     return str[index];
 }
+bool MyString::operator==(const MyString& other) const {
+    return strcmp(str, other.str) == 0;
+}
+
+bool MyString::operator!=(const MyString& other) const {
+    return strcmp(str, other.str) != 0;
+}
+
+bool MyString::operator<(const MyString& other) const {
+    return strcmp(str, other.str) < 0;
+}
+
+char& MyString::operator[](int index) {
+    return str[index];
+}
+
+const char& MyString::operator[](int index) const {
+    return str[index];
+}

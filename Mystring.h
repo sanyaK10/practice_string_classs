@@ -14,4 +14,10 @@ public:
     void erase();
     void replace(int pos, int len, const char* new_str);
     char at(int index) const;
+    bool operator==(const MyString& other) const;
+    bool operator!=(const MyString& other) const;
+    bool operator<(const MyString& other) const;
+
+    char& operator[](int index);
+    const char& operator[](int index) const;
 };
