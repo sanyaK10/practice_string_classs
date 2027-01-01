@@ -20,4 +20,5 @@ public:
 
     char& operator[](int index);
     const char& operator[](int index) const;
+    MyString& operator=(const MyString& other);
 };

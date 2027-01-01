@@ -94,3 +94,15 @@ char& MyString::operator[](int index) {
 const char& MyString::operator[](int index) const {
     return str[index];
 }
+MyString& MyString::operator=(const MyString& other) {
+    if (this == &other)
+        return *this;
+
+    delete[] str;
+
+    size_t len = strlen(other.str) + 1;
+    str = new char[len];
+    strcpy_s(str, len, other.str);
+
+    return *this;
+}
