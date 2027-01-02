@@ -6,6 +6,9 @@ public:
     MyString();
     MyString(const char* s);
     MyString(const MyString& other);
+    MyString& operator=(const MyString& other);
+    MyString(MyString&& other);
+    MyString& operator=(MyString&& other);
     ~MyString();
     bool isEmpty() const;
     const char* c_str() const;
@@ -17,8 +20,6 @@ public:
     bool operator==(const MyString& other) const;
     bool operator!=(const MyString& other) const;
     bool operator<(const MyString& other) const;
-
     char& operator[](int index);
     const char& operator[](int index) const;
-    MyString& operator=(const MyString& other);
 };

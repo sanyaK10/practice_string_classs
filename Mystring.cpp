@@ -11,7 +11,7 @@ MyString::MyString() {
 MyString::MyString(const char* s) {
     size_t len = strlen(s) + 1;
     str = new char[len];
-    strcpy_s(str,len, s);
+    strcpy_s(str, len, s);
 }
 
 MyString::MyString(const MyString& other) {
@@ -20,23 +20,52 @@ MyString::MyString(const MyString& other) {
     strcpy_s(str, len, other.str);
 }
 
+MyString& MyString::operator=(const MyString& other) {
+    if (this == &other)
+        return *this;
+    delete[] str;
+    size_t len = strlen(other.str) + 1;
+    str = new char[len];
+    strcpy_s(str, len, other.str);
+    return *this;
+}
+
+MyString::MyString(MyString&& other) {
+    str = other.str;
+    other.str = nullptr;
+}
+
+MyString& MyString::operator=(MyString&& other) {
+    if (this == &other)
+        return *this;
+    delete[] str;
+    str = other.str;
+    other.str = nullptr;
+    return *this;
+}
+
 MyString::~MyString() {
     delete[] str;
 }
 
 bool MyString::isEmpty() const {
-    return strlen(str) == 0;
+    return str == nullptr || strlen(str) == 0;
 }
 
 const char* MyString::c_str() const {
-    return str;
+    return str == nullptr ? "" : str;
 }
 
 int MyString::len() const {
+    if (str == nullptr)
+        return 0;
+
     return strlen(str);
 }
 
 void MyString::reverse() {
+    if (str == nullptr)
+        return;
     int size = strlen(str);
     for (int i = 0; i < size / 2; i++) {
         char temp = str[i];
@@ -46,10 +75,13 @@ void MyString::reverse() {
 }
 
 void MyString::erase() {
-    str[0] = '\0';
+    if (str != nullptr)
+        str[0] = '\0';
 }
 
 void MyString::replace(int pos, int len, const char* new_str) {
+    if (str == nullptr)
+        return;
     int size = strlen(str);
     if (pos < 0 || pos > size || len < 0)
         return;
@@ -71,20 +103,21 @@ void MyString::replace(int pos, int len, const char* new_str) {
 }
 
 char MyString::at(int index) const {
-    if (index < 0 || index >= strlen(str))
+    if (str == nullptr || index < 0 || index >= strlen(str))
         return '\0';
     return str[index];
 }
+
 bool MyString::operator==(const MyString& other) const {
-    return strcmp(str, other.str) == 0;
+    return strcmp(c_str(), other.c_str()) == 0;
 }
 
 bool MyString::operator!=(const MyString& other) const {
-    return strcmp(str, other.str) != 0;
+    return strcmp(c_str(), other.c_str()) != 0;
 }
 
 bool MyString::operator<(const MyString& other) const {
-    return strcmp(str, other.str) < 0;
+    return strcmp(c_str(), other.c_str()) < 0;
 }
 
 char& MyString::operator[](int index) {
@@ -93,16 +126,4 @@ char& MyString::operator[](int index) {
 
 const char& MyString::operator[](int index) const {
     return str[index];
-}
-MyString& MyString::operator=(const MyString& other) {
-    if (this == &other)
-        return *this;
-
-    delete[] str;
-
-    size_t len = strlen(other.str) + 1;
-    str = new char[len];
-    strcpy_s(str, len, other.str);
-
-    return *this;
 }
